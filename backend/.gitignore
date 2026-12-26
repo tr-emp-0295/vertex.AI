@@ -1,0 +1,5 @@
+node_modules
+gateway/.env
+backend/services/ai/.env
+.env
+serviceAccountKey.json
