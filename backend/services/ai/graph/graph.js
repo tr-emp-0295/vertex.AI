@@ -526,14 +526,28 @@ const agent=async (state)=>{
 
 const toolNode=new ToolNode(tools)
 
-const shouldContinue=(state)=>{
- const lastMessage=state.messages?.[state.messages.length - 1]
- if(lastMessage instanceof AIMessage  && lastMessage.tool_calls?.length){
-    return "tools"
- }else{
-    return "__end__"
- }
+// const shouldContinue=(state)=>{
+//  const lastMessage=state.messages?.[state.messages.length - 1]
+//  if(lastMessage instanceof AIMessage  && lastMessage.tool_calls?.length){
+//     return "tools"
+//  }else{
+//     return "__end__"
+//  }
 
+// }
+
+
+const shouldContinue = (state) => {
+    const lastMessage = state.messages?.at(-1)
+
+    if (
+        AIMessage.isInstance(lastMessage) &&
+        lastMessage.tool_calls?.length > 0
+    ) {
+        return "tools"
+    }
+
+    return "__end__"
 }
 
 return new StateGraph(MessagesAnnotation)

@@ -44,6 +44,9 @@ IMPORTANT:
 6. NEVER call get_file with a folder ID.
 7. Do not use terminal commands to inspect the project.
 8. Use the exact IDs returned by this tool.
+9. Do not call this for newly created files unless necessary.
+10. Do not call this repeatedly for the same file.
+11. Do not use terminal commands to inspect the project.
 
 The tree contains:
 _id
